@@ -101,6 +101,8 @@ The daemon maintains an in-memory `Snapshot` struct. `GET /api/v1/snapshot` retu
 | `disk_read_mbps` | `Option<f32>` | MB/s | 10s | `disk_smart` | Disk read throughput |
 | `disk_write_mbps` | `Option<f32>` | MB/s | 10s | `disk_smart` | Disk write throughput |
 
+The `gpu_power_watts` field gives the power drawn by the NVIDIA GPU and its associated circuitry, as reported by [NVML](https://docs.nvidia.com/deploy/nvml-api/latest/api/group__nvmlDeviceQueries.html). To estimate the electricity cost of running Salad, use a plug-in meter to record the PC's wall energy in kWh over the same period as your earnings. If the PC would have been on anyway, subtract its usual kWh over a comparable period before multiplying by your electricity rate. This [wall-meter walkthrough](https://www.ministryofgaming.com/blog/gaming-pc-electricity) shows how to measure the whole PC during idle and active periods.
+
 ### 2.5 GPU Demand API (`gpu_demand`)
 
 | Field | Type | Unit | Refresh | Capability | Description |
